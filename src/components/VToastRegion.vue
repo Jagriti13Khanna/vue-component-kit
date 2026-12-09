@@ -58,8 +58,8 @@ onBeforeUnmount(() => timers.forEach((t) => clearTimeout(t.handle)))
 <template>
   <section class="vck-toast-region" :class="`vck-toast-region--${position}`" :aria-label="label">
     <!-- Two live regions exist from the start, so screen readers pick up new messages. -->
-    <ol class="vck-toast-region__list" role="status" aria-live="polite" aria-relevant="additions">
-      <TransitionGroup name="vck-toast">
+    <div role="status" aria-live="polite" aria-relevant="additions">
+      <TransitionGroup name="vck-toast" tag="ol" class="vck-toast-region__list">
         <li
           v-for="toast in toasts.filter((t) => t.tone !== 'error')"
           :key="toast.id"
@@ -81,9 +81,9 @@ onBeforeUnmount(() => timers.forEach((t) => clearTimeout(t.handle)))
           </button>
         </li>
       </TransitionGroup>
-    </ol>
-    <ol class="vck-toast-region__list" role="alert" aria-live="assertive" aria-relevant="additions">
-      <TransitionGroup name="vck-toast">
+    </div>
+    <div role="alert" aria-live="assertive" aria-relevant="additions">
+      <TransitionGroup name="vck-toast" tag="ol" class="vck-toast-region__list">
         <li
           v-for="toast in toasts.filter((t) => t.tone === 'error')"
           :key="toast.id"
@@ -104,7 +104,7 @@ onBeforeUnmount(() => timers.forEach((t) => clearTimeout(t.handle)))
           </button>
         </li>
       </TransitionGroup>
-    </ol>
+    </div>
   </section>
 </template>
 

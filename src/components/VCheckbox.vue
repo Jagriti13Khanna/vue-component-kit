@@ -34,9 +34,12 @@ const descId = computed(() => `${inputId.value}-desc`)
 const inputEl = ref<HTMLInputElement | null>(null)
 
 // `indeterminate` is a DOM property, not an attribute, so set it directly.
-watchEffect(() => {
-  if (inputEl.value) inputEl.value.indeterminate = props.indeterminate
-})
+watchEffect(
+  () => {
+    if (inputEl.value) inputEl.value.indeterminate = props.indeterminate
+  },
+  { flush: 'post' },
+)
 </script>
 
 <template>
