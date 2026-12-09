@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "jsx": "preserve",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vitest/globals", "node"],
+    "skipLibCheck": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "paths": { "vue-component-kit": ["./src/index.ts"] }
+  },
+  "include": ["src", "tests", "docs/.vitepress/**/*.ts", "docs/.vitepress/**/*.vue", "docs/**/*.vue", "*.config.ts", "env.d.ts"]
+}

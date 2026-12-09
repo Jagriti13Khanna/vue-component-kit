@@ -1,0 +1,51 @@
+{
+  "name": "vue-component-kit",
+  "version": "0.1.0",
+  "description": "Accessible Vue 3 + TypeScript component kit with design tokens and light/dark themes.",
+  "license": "MIT",
+  "author": "Jagriti Khanna",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/vue-component-kit.cjs",
+  "module": "./dist/vue-component-kit.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/vue-component-kit.js",
+      "require": "./dist/vue-component-kit.cjs"
+    },
+    "./style.css": "./dist/vue-component-kit.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "vue-tsc -p tsconfig.build.json --noEmit && vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "vue-tsc --noEmit",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "^2.6.0",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.0.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vite-plugin-dts": "^5.1.2",
+    "vitepress": "^1.6.4",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47",
+    "vue-tsc": "^3.4.1"
+  }
+}
