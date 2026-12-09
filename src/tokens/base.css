@@ -1,0 +1,54 @@
+/* Small shared helpers used by several components. */
+.vck-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.vck-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vck-space-1);
+  font-family: var(--vck-font-family);
+  color: var(--vck-color-text);
+}
+
+.vck-field__label {
+  font-size: var(--vck-font-size-sm);
+  font-weight: var(--vck-font-weight-medium);
+}
+
+.vck-field__required {
+  color: var(--vck-color-danger);
+  margin-inline-start: 2px;
+}
+
+.vck-field__hint {
+  font-size: var(--vck-font-size-sm);
+  color: var(--vck-color-text-muted);
+  margin: 0;
+}
+
+.vck-field__error {
+  font-size: var(--vck-font-size-sm);
+  color: var(--vck-color-danger);
+  margin: 0;
+  display: flex;
+  gap: var(--vck-space-1);
+  align-items: baseline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^='vck-'],
+  [class^='vck-']::before,
+  [class^='vck-']::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

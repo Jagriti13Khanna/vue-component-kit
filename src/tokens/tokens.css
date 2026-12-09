@@ -1,0 +1,146 @@
+/*
+ * Design tokens for vue-component-kit.
+ * Every component reads these custom properties, so a theme is just a new set of values.
+ * Contrast notes: text pairs meet WCAG AA 4.5:1, borders and focus rings meet 3:1 (SC 1.4.11).
+ */
+
+:root,
+[data-theme='light'] {
+  /* Color — surfaces & text */
+  --vck-color-bg: #ffffff;
+  --vck-color-surface: #f6f7f9;
+  --vck-color-surface-raised: #ffffff;
+  --vck-color-text: #1b1f24;
+  --vck-color-text-muted: #545d68;
+  --vck-color-border: #6e7781;
+  --vck-color-border-subtle: #d0d7de;
+  --vck-color-overlay: rgb(15 17 21 / 0.55);
+
+  /* Color — intent */
+  --vck-color-primary: #4338ca;
+  --vck-color-primary-hover: #3730a3;
+  --vck-color-on-primary: #ffffff;
+  --vck-color-primary-subtle: #eef0ff;
+  --vck-color-danger: #b42318;
+  --vck-color-danger-hover: #912018;
+  --vck-color-on-danger: #ffffff;
+  --vck-color-success: #067647;
+  --vck-color-warning: #8a4b00;
+  --vck-color-focus: #1d4ed8;
+  --vck-color-tooltip-bg: #1b1f24;
+  --vck-color-tooltip-text: #ffffff;
+
+  --vck-shadow-raised: 0 8px 24px rgb(15 17 21 / 0.16), 0 2px 6px rgb(15 17 21 / 0.08);
+
+  color-scheme: light;
+}
+
+[data-theme='dark'],
+.dark {
+  --vck-color-bg: #0f1115;
+  --vck-color-surface: #181b21;
+  --vck-color-surface-raised: #20242b;
+  --vck-color-text: #e6e8eb;
+  --vck-color-text-muted: #a3abb5;
+  --vck-color-border: #8b949e;
+  --vck-color-border-subtle: #30363d;
+  --vck-color-overlay: rgb(0 0 0 / 0.7);
+
+  --vck-color-primary: #a5b4fc;
+  --vck-color-primary-hover: #c7d2fe;
+  --vck-color-on-primary: #1e1b4b;
+  --vck-color-primary-subtle: #23264a;
+  --vck-color-danger: #fda29b;
+  --vck-color-danger-hover: #fecdca;
+  --vck-color-on-danger: #3d0a07;
+  --vck-color-success: #75e0a7;
+  --vck-color-warning: #fec84b;
+  --vck-color-focus: #93c5fd;
+  --vck-color-tooltip-bg: #e6e8eb;
+  --vck-color-tooltip-text: #0f1115;
+
+  --vck-shadow-raised: 0 8px 24px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.4);
+
+  color-scheme: dark;
+}
+
+/* Follow the OS setting unless a theme is set explicitly. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not(.light) {
+    --vck-color-bg: #0f1115;
+    --vck-color-surface: #181b21;
+    --vck-color-surface-raised: #20242b;
+    --vck-color-text: #e6e8eb;
+    --vck-color-text-muted: #a3abb5;
+    --vck-color-border: #8b949e;
+    --vck-color-border-subtle: #30363d;
+    --vck-color-overlay: rgb(0 0 0 / 0.7);
+    --vck-color-primary: #a5b4fc;
+    --vck-color-primary-hover: #c7d2fe;
+    --vck-color-on-primary: #1e1b4b;
+    --vck-color-primary-subtle: #23264a;
+    --vck-color-danger: #fda29b;
+    --vck-color-danger-hover: #fecdca;
+    --vck-color-on-danger: #3d0a07;
+    --vck-color-success: #75e0a7;
+    --vck-color-warning: #fec84b;
+    --vck-color-focus: #93c5fd;
+    --vck-color-tooltip-bg: #e6e8eb;
+    --vck-color-tooltip-text: #0f1115;
+    --vck-shadow-raised: 0 8px 24px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.4);
+    color-scheme: dark;
+  }
+}
+
+:root {
+  /* Spacing — 4px base scale */
+  --vck-space-1: 0.25rem;
+  --vck-space-2: 0.5rem;
+  --vck-space-3: 0.75rem;
+  --vck-space-4: 1rem;
+  --vck-space-5: 1.5rem;
+  --vck-space-6: 2rem;
+  --vck-space-7: 3rem;
+
+  /* Radius */
+  --vck-radius-sm: 4px;
+  --vck-radius-md: 8px;
+  --vck-radius-lg: 12px;
+  --vck-radius-full: 999px;
+
+  /* Typography */
+  --vck-font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --vck-font-size-sm: 0.875rem;
+  --vck-font-size-md: 1rem;
+  --vck-font-size-lg: 1.125rem;
+  --vck-font-size-xl: 1.375rem;
+  --vck-font-weight-regular: 400;
+  --vck-font-weight-medium: 500;
+  --vck-font-weight-bold: 650;
+  --vck-line-height-tight: 1.25;
+  --vck-line-height-normal: 1.5;
+
+  /* Sizing — 44px meets WCAG 2.2 target size (2.5.8) with room to spare */
+  --vck-control-height-sm: 2rem;
+  --vck-control-height-md: 2.5rem;
+  --vck-control-height-lg: 2.75rem;
+  --vck-focus-ring: 2px solid var(--vck-color-focus);
+  --vck-focus-offset: 2px;
+
+  /* Motion */
+  --vck-duration-fast: 120ms;
+  --vck-duration-normal: 200ms;
+  --vck-easing: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layers */
+  --vck-z-tooltip: 1000;
+  --vck-z-modal: 1100;
+  --vck-z-toast: 1200;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vck-duration-fast: 0ms;
+    --vck-duration-normal: 0ms;
+  }
+}
