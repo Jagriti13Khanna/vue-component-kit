@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { getFocusable } from '../utils/focus'
 
 export interface ModalProps {
@@ -65,7 +65,14 @@ function onClose() {
   returnFocusTo = null
 }
 
-watch(open, (isOpen) => (isOpen ? onOpen() : onClose()), { immediate: true })
+// Only touch the DOM on the client, so the component is safe to server-render.
+watch(open, (isOpen, wasOpen) => {
+  if (isOpen) onOpen()
+  else if (wasOpen) onClose()
+})
+onMounted(() => {
+  if (open.value) onOpen()
+})
 onBeforeUnmount(() => {
   if (open.value) onClose()
 })
