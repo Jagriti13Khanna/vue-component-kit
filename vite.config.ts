@@ -6,7 +6,7 @@ import dts from 'vite-plugin-dts'
 export default defineConfig({
   plugins: [
     vue(),
-    dts({ tsconfigPath: './tsconfig.build.json', entryRoot: 'src', rollupTypes: false }),
+    dts({ processor: 'vue', tsconfigPath: './tsconfig.build.json', entryRoot: 'src' }),
   ],
   build: {
     lib: {
