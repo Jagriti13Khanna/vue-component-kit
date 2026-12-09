@@ -16,9 +16,10 @@ config.global.stubs = {
 }
 
 // jsdom gaps used by the components.
-if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {}
+if (typeof Element !== 'undefined' && !Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {}
 
 afterEach(() => {
+  if (typeof document === 'undefined') return
   document.body.innerHTML = ''
   document.body.removeAttribute('style')
 })
